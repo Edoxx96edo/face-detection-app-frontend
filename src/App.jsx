@@ -15,15 +15,7 @@ import Register from './components/Register/Register'
 
 
 
-
-
-///////================/////////////
-/////// SMART COMPONENT ////////////
-///////================/////////////
-class App extends Component{
-  constructor(){
-    super();
-    this.state={
+const initialState ={
       input: '',
       imgUrl:'',
       box:{},
@@ -39,6 +31,14 @@ class App extends Component{
         
       }
     }
+
+///////================/////////////
+/////// SMART COMPONENT ////////////
+///////================/////////////
+class App extends Component{
+  constructor(){
+    super();
+    this.state= initialState
   }
 
   
@@ -77,7 +77,7 @@ class App extends Component{
 
   onRouteChange=(route)=>{
     if (route === 'signout') {
-      this.setState({isSignedIn: false})
+      this.setState(initialState)
     } else if (route === 'home') {
       this.setState({isSignedIn: true})
     }
@@ -164,7 +164,8 @@ class App extends Component{
 
          
         {route ==='home'
-          ? <div>
+          ? 
+           <div>
               <div className="flex">
                 <Logo className='mt0' style={{ marginLeft: '100px' }} />
               </div>
